@@ -31,7 +31,19 @@ def user_logout(request):
 
 @login_required
 def dashboard(request):
-    return render(request, 'accounts/dashboard.html', {'user': request.user})
+    user = request.user
+    group_names = set(user.groups.values_list('name', flat=True))
+
+    if user.is_superuser or 'Admin' in group_names:
+        role = 'Admin'
+    elif 'Lecturer' in group_names:
+        role = 'Lecturer'
+    elif 'Student' in group_names:
+        role = 'Student'
+    else:
+        role = None
+
+    return render(request, 'accounts/dashboard.html', {'user': user, 'role': role})
 @login_required
 def lecturer_dashboard(request):
     if not (request.user.groups.filter(name='Lecturer').exists() or request.user.is_superuser):

@@ -12,8 +12,28 @@
     </ul>
   {% endif %}
 
-  <p>Hello, {{ user.username }}!</p>
-    <a href="{% url 'profile' %}">My Profile</a> |
+  <p>Hello, {{ user.username }}! Role: <strong>{{ role|default:"No role assigned" }}</strong></p>
+
+  {% if role == 'Student' %}
+    <h2>My Requests</h2>
+    <p>Your internship requests and their status will appear here.</p>
+
+  {% elif role == 'Lecturer' %}
+    <h2>Review Queue</h2>
+    <p>Student internship requests waiting for your review will appear here.</p>
+    <a href="{% url 'lecturer_dashboard' %}">Open Lecturer Dashboard</a>
+
+  {% elif role == 'Admin' %}
+    <h2>User Controls</h2>
+    <p>Manage user accounts, roles and system settings.</p>
+    <a href="/admin/">Open Admin Panel</a>
+
+  {% else %}
+    <p>No role has been assigned to your account yet. Please contact an administrator.</p>
+  {% endif %}
+
+  <hr>
+  <a href="{% url 'profile' %}">My Profile</a> |
   <a href="{% url 'logout' %}">Logout</a>
 </body>
 </html>
