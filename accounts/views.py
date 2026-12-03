@@ -35,3 +35,13 @@ def lecturer_dashboard(request):
     if not (request.user.groups.filter(name='Lecturer').exists() or request.user.is_superuser):
         raise PermissionDenied
     return render(request, 'accounts/lecturer_dashboard.html')
+@login_required
+def profile(request):
+    groups = request.user.groups.values_list('name', flat=True)
+    if groups:
+        role = ", ".join(groups)
+    elif request.user.is_superuser:
+        role = "Superuser"
+    else:
+        role = "No role assigned"
+    return render(request, 'accounts/profile.html', {'role': role})
