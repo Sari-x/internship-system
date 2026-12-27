@@ -20,6 +20,7 @@ from django.urls import path, include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('', include('internships.urls')),
     path('', include('accounts.urls')),
         path('api/v1/internships/', InternshipRequestListCreateView.as_view(), name='internship-list-create'),
     path('api/v1/internships/<int:pk>/', InternshipRequestDetailView.as_view(), name='internship-detail'),
