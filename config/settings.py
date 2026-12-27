@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'rest_framework',
     
     'accounts',
+    'internships',
 ]
 AUTH_USER_MODEL = 'accounts.CustomUser'
 
